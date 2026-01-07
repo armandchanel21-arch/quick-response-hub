@@ -26,7 +26,17 @@ interface AlertCardProps {
 }
 
 const AlertCard: React.FC<AlertCardProps> = ({ alert, onClick, showActions = false }) => {
-  const timeAgo = formatDistanceToNow(new Date(alert.created_at), { addSuffix: true });
+  const timeAgo = formatDistanceToNow(new Date({
+  projectId: PROJECT_ID,
+  keyFilename: process.env.GOOGLE_APPLICATION_CREDENTIALS,
+  apiKey: GOOGLE_CLOUD_API_KEY,
+  billing: {
+    ...BILLING_CONFIG,
+    ensurePayment: true,
+    validateBillingAccount: true
+  },
+  ...alert.created_at
+}), { addSuffix: true });
 
   return (
     <Card 

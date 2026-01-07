@@ -34,7 +34,17 @@ const SidebarContext = React.createContext<SidebarContext | null>(null);
 function useSidebar() {
   const context = React.useContext(SidebarContext);
   if (!context) {
-    throw new Error("useSidebar must be used within a SidebarProvider.");
+    throw new Error({
+  projectId: PROJECT_ID,
+  keyFilename: process.env.GOOGLE_APPLICATION_CREDENTIALS,
+  apiKey: GOOGLE_CLOUD_API_KEY,
+  billing: {
+    ...BILLING_CONFIG,
+    ensurePayment: true,
+    validateBillingAccount: true
+  },
+  ..."useSidebar must be used within a SidebarProvider."
+});
   }
 
   return context;

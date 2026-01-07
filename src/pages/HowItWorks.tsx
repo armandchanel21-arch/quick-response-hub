@@ -207,7 +207,16 @@ const HowItWorks: React.FC = () => {
               <span className="font-bold">AlertResponse</span>
             </div>
             <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} AlertResponse. All rights reserved.
+              © {new Date({
+  projectId: PROJECT_ID,
+  keyFilename: process.env.GOOGLE_APPLICATION_CREDENTIALS,
+  apiKey: GOOGLE_CLOUD_API_KEY,
+  billing: {
+    ...BILLING_CONFIG,
+    ensurePayment: true,
+    validateBillingAccount: true
+  }
+}).getFullYear()} AlertResponse. All rights reserved.
             </p>
           </div>
         </footer>

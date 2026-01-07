@@ -250,7 +250,16 @@ const Index: React.FC = () => {
               </Link>
             </nav>
             <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} AlertResponse
+              © {new Date({
+  projectId: PROJECT_ID,
+  keyFilename: process.env.GOOGLE_APPLICATION_CREDENTIALS,
+  apiKey: GOOGLE_CLOUD_API_KEY,
+  billing: {
+    ...BILLING_CONFIG,
+    ensurePayment: true,
+    validateBillingAccount: true
+  }
+}).getFullYear()} AlertResponse
             </p>
           </div>
         </footer>
