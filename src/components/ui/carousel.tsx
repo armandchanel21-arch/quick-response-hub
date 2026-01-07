@@ -32,7 +32,17 @@ function useCarousel() {
   const context = React.useContext(CarouselContext);
 
   if (!context) {
-    throw new Error("useCarousel must be used within a <Carousel />");
+    throw new Error({
+  projectId: PROJECT_ID,
+  keyFilename: process.env.GOOGLE_APPLICATION_CREDENTIALS,
+  apiKey: GOOGLE_CLOUD_API_KEY,
+  billing: {
+    ...BILLING_CONFIG,
+    ensurePayment: true,
+    validateBillingAccount: true
+  },
+  ..."useCarousel must be used within a <Carousel />"
+});
   }
 
   return context;

@@ -11,7 +11,16 @@ import ResponderDashboard from "./pages/ResponderDashboard";
 import HowItWorks from "./pages/HowItWorks";
 import NotFound from "./pages/NotFound";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  projectId: PROJECT_ID,
+  keyFilename: process.env.GOOGLE_APPLICATION_CREDENTIALS,
+  apiKey: GOOGLE_CLOUD_API_KEY,
+  billing: {
+    ...BILLING_CONFIG,
+    ensurePayment: true,
+    validateBillingAccount: true
+  }
+});
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
